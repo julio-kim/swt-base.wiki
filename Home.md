@@ -82,6 +82,70 @@ dependency는 profile로 선택된 `${swt.artifact}`를 참조하도록 구성�
     </dependencies>
 ```
 
+### 1.3. plugins for executable jar
+
+executable jar를 생성하기 위해 다음과 같이 플러그인을 사용합니다.
+
+```xml
+<plugin>
+    <artifactId>maven-jar-plugin</artifactId>
+    <configuration>
+        <archive>
+            <manifest>
+                <mainClass>${swt.mainclass}</mainClass>
+            </manifest>
+        </archive>
+    </configuration>
+</plugin>
+
+<plugin>
+    <artifactId>maven-assembly-plugin</artifactId>
+    <executions>
+        <execution>
+            <phase>package</phase>
+            <goals>
+                <goal>single</goal>
+            </goals>
+        </execution>
+    </executions>
+    <configuration>
+        <archive>
+            <manifest>
+                <mainClass>${swt.mainclass}</mainClass>
+            </manifest>
+        </archive>
+        <descriptorRefs>
+            <descriptorRef>jar-with-dependencies</descriptorRef>
+        </descriptorRefs>
+    </configuration>
+</plugin>
+```
+
+### 1.4. plugins for execute jar
+
+```xml
+<plugin>
+    <groupId>org.codehaus.mojo</groupId>
+    <artifactId>exec-maven-plugin</artifactId>
+    <executions>
+        <execution>
+            <goals>
+                <goal>exec</goal>
+            </goals>
+        </execution>
+    </executions>
+    <configuration>
+        <executable>java</executable>
+        <arguments>
+            <argument>${swt.osdepvmoption}</argument>
+            <argument>-jar</argument>
+            <argument>${project.build.directory}/${project.artifactId}-${project.version}-jar-with-dependencies.jar</argument>
+        </arguments>
+    </configuration>
+</plugin>
+```
+
+
 ## 2. Build
 
     public class HelloWorld {
